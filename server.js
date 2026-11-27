@@ -1,0 +1,35 @@
+require('dotenv').config();
+const { MongoClient } = require('mongodb');
+const uri = process.env.MONGODB_URI;
+const client = new MongoClient(uri);
+console.log(process.env.MONGODB_URI ? 'MongoDB connection string loaded': 'MongoDB connection string missing');
+
+
+const express = require('express');
+const app = express();
+const db = client.db('after_school');
+app.use((req, res, next) =>{
+    console.log(req.method, req.url);
+    next();
+});
+app.get('/',(req, res) =>{
+    res.send('After School Services is running')
+});
+app.get('/lessons', async (req, res) => {
+    const lessons = await db.collection('lesson').find().toArray();
+    res.json(lessons);
+});
+async function startServer() {
+    try {
+        await client.connect();
+        console.log('Connected to MongoDB Atlas');
+
+    app.listen(3000, ()=> {
+        console.log('Server is running on port 3000');
+    });
+ } catch (error) {
+        console.error('Error connecting to MongoDB Atlas:', error.message);
+    }
+}
+
+startServer();
