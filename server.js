@@ -7,6 +7,7 @@ console.log(process.env.MONGODB_URI ? 'MongoDB connection string loaded': 'Mongo
 
 const express = require('express');
 const app = express();
+app.use(express.json());
 const db = client.db('after_school');
 app.use((req, res, next) =>{
     console.log(req.method, req.url);
@@ -18,6 +19,11 @@ app.get('/',(req, res) =>{
 app.get('/lessons', async (req, res) => {
     const lessons = await db.collection('lesson').find().toArray();
     res.json(lessons);
+});
+app.post('/orders' , async (req, res) => {
+    const order = req.body;
+    await db.collection('order').insertOne(order);
+    res.send('Order saved successfully');
 });
 async function startServer() {
     try {
