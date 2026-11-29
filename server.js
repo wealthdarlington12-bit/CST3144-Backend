@@ -4,9 +4,10 @@ const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 console.log(process.env.MONGODB_URI ? 'MongoDB connection string loaded': 'MongoDB connection string missing');
 
-
 const express = require('express');
+const cors  = require('cors');
 const app = express();
+app.use(cors());
 app.use(express.json());
 const db = client.db('after_school');
 app.use((req, res, next) =>{
