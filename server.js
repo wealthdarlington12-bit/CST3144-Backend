@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { MongoClient } = require('mongodb');
+const { MongoClient, ObjectId } = require('mongodb');
 const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 console.log(process.env.MONGODB_URI ? 'MongoDB connection string loaded': 'MongoDB connection string missing');
@@ -26,6 +26,13 @@ app.post('/orders' , async (req, res) => {
     await db.collection('order').insertOne(order);
     res.send('Order saved successfully');
 });
+app.put('/lessons/:id', async (req, res) => {
+    const id = new ObjectId(req.params.id);
+
+    await db.collection('lesson').updateOne({ _id: id }, { $set: req.body });
+
+    res.send('Lesson updated successfully');
+} );
 async function startServer() {
     try {
         await client.connect();
