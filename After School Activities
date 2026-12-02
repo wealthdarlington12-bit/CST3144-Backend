@@ -1,0 +1,30 @@
+Project Description
+This is an after school activities application where users can view available lessons,
+sort lessons, add lessons to cart and place orders.
+
+Technologies used;
+HTML
+CSS
+Vue.js
+Node.js
+JavaScript
+Express.js
+MongoDB Atlas
+
+PROJECT LINKS
+Github Frontend repository
+https://github.com/wealthdarlington12-bit/CST3144-Frontend
+
+Frontend Live Website
+https://wealthdarlington12-bit.github.io/CST3144-Frontend/
+
+Github Backend repository
+https://github.com/wealthdarlington12-bit/CST3144-Backend
+
+Backend API-Lessons
+https://m01128984-afterschool.onrender.com/lessons
+
+Database used;
+MongoDB Atlas
+   The MongoDB is used to store lessons and the order information.
+
