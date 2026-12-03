@@ -28,6 +28,9 @@ app.post('/orders' , async (req, res) => {
     res.send('Order saved successfully');
 });
 app.put('/lessons/:id', async (req, res) => {
+    if (!ObjectId.isValid(req.params.id)) {
+        return res.status(400).send('Invalid lesson ID');
+    }
     const id = new ObjectId(req.params.id);
 
     await db.collection('lesson').updateOne({ _id: id }, { $set: req.body });
